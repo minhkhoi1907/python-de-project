@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.env
+data/
+.vscode/
+orders.csv
+orders.json
+sample.txt
