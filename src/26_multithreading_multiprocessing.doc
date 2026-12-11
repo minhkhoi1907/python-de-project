@@ -1,0 +1,17 @@
+Multithreading: Đa luồng
+==> Có nhiều luồng xử lý song song nhưng mỗi lần xử lý chỉ xử lý được một luồng (GIL: Global Interpreter Lock)
+Ví dụ: 
+    Một lần giao hàng có thể gửi 5 món hàng (món hàng là các đa luồng)
+    Nhưng mỗi lần kiểm tra đơn giao thì kiểm tra từng món, món 1 rồi 2 rồi 3....
+
+Multiprocessing: Đa tiến trình
+=> Xử lý được nhiều luồng cùng lúc (tiến trình) bằng cách chia ra nhiều máy nhưng dùng ram để chia xử lý 
+
+VÍ dụ:
+    Có 1 xô nước bự thì có thể chia ra làm các xô nhỏ để làm các công việc khác nhau: tưới cây, vệ sinh,.. nhưng hạn chế ở xô nước bự có đủ nhiều để chia ra được nhiều việc không.
+
+
+
+TỔNG KẾT
+Dù Python có multithreading và multiprocessing, chúng vẫn chỉ chạy trên 1 máy duy nhất, không thể phân tán công việc sang nhiều máy tính khác.
+Vì giới hạn đó, ta không dùng Python thuần để xử lý dữ liệu lớn (Big Data), mà dùng Python để nối các hệ thống và làm giao diện điều khiển — chẳng hạn như PySpark (bạn vẫn bắt buộc phải biết Python để dùng PySpark). Khi làm việc với Big Data thật, ta dùng Spark hoặc SQL kết hợp Snowflake / dbt để phân tán ra nhiều cụm máy tính và cụm lưu trữ. Còn Python + Pandas sẽ dùng ở bước đầu: lấy ra một mẫu nhỏ (chunk) của dữ liệu lớn để tìm hiểu dữ liệu và test thử logic biến đổi trước khi đưa lên hệ thống lớn.
